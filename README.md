@@ -1,8 +1,20 @@
 # PolyU Study Console｜PolyU study控制台
 
+## 重磅更新 3.0
+
+**PolyU 控制台 3.0** 把 Canvas 作业和课件、Outlook 重点邮件、个人日程和待办集中到桌面工作台。新增 AI 自测、带来源的全局助手、番茄专注、GPA 估算与 3D 理大校园。
+
+[![PolyU 控制台 3.0 电脑版宣传片，30 秒横版](https://raw.githubusercontent.com/Andre-HUANG/polyu-study-console/v3.0.0/docs/polyu-console-3.0-promo.jpg)](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-promo-1080p.mp4)
+
+[3.0 发布说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v3.0.0) · [下载 Apple Silicon Mac 版](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-macOS-arm64.dmg) · [30 秒宣传片 MP4](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-promo-1080p.mp4) · [3.0 源码与使用说明](https://github.com/Andre-HUANG/polyu-study-console/tree/v3.0.0)
+
+3.0 安装包适用于运行 macOS 13 或更新版本的 Apple Silicon Mac。
+
+## 2.x 版本文档
+
 连接香港理工大学 Canvas，集中查看考试与作业、成绩、课程变化和文档证据。学生制作的工具，非学校官方应用。首次启动为空框架，没有默认课程、预设评分比例或随包账号资料。
 
-当前版本：**2.2.0（构建 220）**，以 2.1.0 为基线，新增作业完成标记、导出日历文件、未来 14 天负荷条和成绩目标测算。安装包与签名更新源见 [GitHub Releases](https://github.com/Andre-HUANG/polyu-study-console/releases/latest)。只有正式 Release 中的文件代表已发布版本；本仓库候选源码仍需通过下述发布门禁。所有历史 Release、标签和既有下载资产继续保留。
+**2.2.0（构建 220）**，以 2.1.0 为基线，新增作业完成标记、导出日历文件、未来 14 天负荷条和成绩目标测算。安装包与签名更新源见 [2.2.0 发布页](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v2.2.0)。只有正式 Release 中的文件代表已发布版本；本仓库候选源码仍需通过下述发布门禁。所有历史 Release、标签和既有下载资产继续保留。
 
 ## 可下载版本
 
