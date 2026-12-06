@@ -1,96 +1,125 @@
-# PolyU Study Console｜PolyU study控制台
+# PolyU 控制台 3.0
 
-连接香港理工大学 Canvas，集中查看考试与作业、成绩、课程变化和文档证据。学生制作的工具，非学校官方应用。首次启动为空框架，没有默认课程、预设评分比例或随包账号资料。
+**把课程、作业、课件、重点邮件和自己的待办放在一张桌面上。**
 
-当前版本：**2.2.0（构建 220）**，以 2.1.0 为基线，新增作业完成标记、导出日历文件、未来 14 天负荷条和成绩目标测算。安装包与签名更新源见 [GitHub Releases](https://github.com/Andre-HUANG/polyu-study-console/releases/latest)。只有正式 Release 中的文件代表已发布版本；本仓库候选源码仍需通过下述发布门禁。所有历史 Release、标签和既有下载资产继续保留。
+PolyU 控制台 is a bilingual, self-hosted study planner for Canvas and Microsoft 365. Start the local demo with Node.js, or run a private workspace that you can open on your phone and computer.
 
-## 可下载版本
+## 重磅更新 3.0
 
-| 版本 | 功能与适用范围 | 下载与对应说明 |
-| --- | --- | --- |
-| v2.2.0 | 作业完成标记与撤销、当前筛选导出 .ics 日历、未来 14 天负荷条、成绩目标测算、侧栏滚动高亮 | [安装包、SHA256 与发行说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v2.2.0) · [验收范围](release/validation-2.2.0.md) |
-| v2.1.0 | 更新界面、日期紧迫程度和成绩进度条；手动安排支持改名与调整课程 | [安装包、SHA256 与发行说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v2.1.0) · [验收范围](release/validation-2.1.0.md) |
-| v2.0.0 | 学习总览与快捷资料搜索、安排搜索和日期范围、过期核对视图、校历个人安排、交互与安装器修复 | [安装包、SHA256 与发行说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v2.0.0) · [验收范围](release/validation-2.0.0.md) |
-| v1.8.1 | 历史隐私安全修复版：本地 API 认证、Mac Keychain、Windows DPAPI 与跨平台打包修复；保留原始发布文件及哈希 | [安装包、SHA256 与发行说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v1.8.1) · [该版本源码](https://github.com/Andre-HUANG/polyu-study-console/tree/v1.8.1) |
-| v1.9.1（1.9 系列） | 历史版本：包含 1.8.2 的课程表、性能优化和签名更新，以及默认关闭、用户主动开启的本机记住密码 | [安装包、SHA256 与发行说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v1.9.1) · [该版本源码](https://github.com/Andre-HUANG/polyu-study-console/tree/v1.9.1) |
+3.0 把 Canvas 作业和课件、Outlook 重点邮件、个人日程与待办放进同一个桌面工作台。在课件中直接阅读、记录笔记和生成 AI 自测，也能通过全局助手把复习建议加入日历。
 
-每个版本均提供 Mac ARM64 DMG/ZIP、Windows x64 Setup/Portable ZIP。请使用同一版本的 SHA256SUMS.txt 校验。签名状态、系统要求、真实学校登录的验证边界分别见对应 Release。
+[![PolyU 控制台 3.0 电脑版宣传片封面](docs/polyu-console-3.0-promo.jpg)](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-promo-1080p.mp4)
 
-## 安装
+[下载 Apple Silicon Mac 安装包](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-macOS-arm64.dmg) · [观看 30 秒横版宣传片](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-promo-1080p.mp4) · [3.0 发布说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v3.0.0)
 
-| 平台 | 安装包 | 系统与签名 |
-| --- | --- | --- |
-| Apple Silicon Mac | PolyUStudyConsole-2.2.0-arm64.dmg、.zip | macOS 13+，arm64；ad-hoc 签名，**未 Apple 公证** |
-| AMD / Intel Windows | PolyUStudyConsole-2.2.0-windows-x64-setup.exe、.zip | Windows 10 2004+、.NET Framework 4.8、WebView2 Runtime；未 Authenticode 签名 |
+## 我该用哪个版本？
 
-下载后对照同一 Release 的 SHA256SUMS.txt 校验。Mac 将完整 app 复制到应用程序目录；Windows 使用 Setup 或完整解压 Portable ZIP。应用自带 Python。安装说明见 [Mac](MacApp/安装与使用.txt) 与 [Windows](WindowsApp/安装与使用.txt)。只有正式 Release 中出现的文件才是已发布下载；CI 候选包不代表完成真实 Canvas SSO 验证。
+| 你想怎么用 | 选哪个项目 | 手机和电脑如何共用数据 |
+|---|---|---|
+| 在 Windows、macOS 或 Android 上安装应用，不用搭服务器 | [PolyFlow Apps 学生版](https://github.com/clpBlog/PolyFlow-Apps) · [新手教程](https://github.com/clpBlog/PolyFlow-Apps/blob/main/docs/start-here.md) | 数据保存在各自的设备上。手机和电脑连同一私人局域网后，扫码配对即可同步个人日程和待办，也可选择同步课件笔记、自测进度等学习记录。 |
+| 自己部署和维护工作台，出门也能用浏览器访问 | **PolyU 控制台 3.0 自部署工作台** | 手机和电脑登录自己部署的同一个 HTTPS 网址，共用待办、收藏和助手对话等数据。 |
 
-打开「设置 → Canvas 账号 → 登录并授权 Canvas」，在学校网页完成验证。可主动开启「在本机记住账号和密码」，同意说明后，本次或下次成功登录才会保存；以后打开学校登录窗口自动填入一次，仍需手动点击登录和完成学校验证。默认每小时同步，可手动更新。正式个人考试安排以学校 eStudent 信息为准。
+两个项目的数据彼此独立。学生版无需连接本仓库部署的服务。iPhone 用户目前需要在 Mac 上用 Xcode 签名安装学生版，也可以用 Safari 访问自己部署的工作台。
 
-## 2.2 新增
+[下载学生版 1.4.0 预发布包](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.4.0)。学生版目前适配理大 Canvas，iPhone 尚未真机验证。
 
-- 作业行可「标记完成」：已完成事项默认隐藏，「显示已完成」可查看或撤销。首页数字、最近安排、过期提醒和校历圆点只计未完成事项。标记只保存在本机账号目录，绑定截止时间；截止日期变化后自动失效并重新提醒。Canvas 明确显示未提交的作业需要再次确认，Canvas 的提交状态不会因此改变。
-- 「导出日历」把当前筛选中已确认日期的考试与作业写成 `account/exports/polyu-schedule.ics`（香港时间；有具体时间的提前 24 小时提醒，全天事项前一天 9:00 提醒），并在访达或资源管理器中定位，可导入 Apple 日历、Outlook 或 Google 日历。日期待核对和已过日期的事项不导出；文件不上传，退出登录时随账号删除。
-- 「接下来的安排」显示未来 14 天负荷条，点按日期在校历中查看当天清单。
-- 成绩卡片只在评分方案完整核对（合计 100%、无权重冲突或复杂规则）且已有折算时提供「目标测算」：输入目标总评，估算尚未计入部分需要的平均得分率；未公布成绩不按零分计。
-- 侧栏随页面滚动高亮当前栏目；以上新控件均不增加后台轮询。
+**懂代码、愿意维护服务器的同学，建议优先使用本仓库的私服版。** 两端可访问同一份工作台，请定期备份服务器并检查能否恢复。
 
-## 2.0 日常使用
+> [!WARNING]
+> **卸载学生版、清除应用数据或换机前，请先备份。** 学生版没有云端备份。手机删除应用或清除数据后，只存在这台设备上的笔记、日程、待办和作答可能永久丢失。重新登录学校账号无法找回这些个人记录。电脑卸载后可能仍留有数据，不能依赖它来恢复。**局域网同步不能代替备份。**
+>
+> [卸载或换机前怎么备份](https://github.com/clpBlog/PolyFlow-Apps/blob/main/docs/start-here.md#卸载或换机前怎么备份)
 
-- 首页按未连接、会话失效、同步中和部分失败显示当前状态与下一步入口。
-- 顶栏「搜索资料」或 Cmd/Ctrl K 打开已有资料全文检索；结果保留来源、页码和原文。
-- 考试与作业支持按名称、课程、地点与备注搜索，并筛选未来 7 天、30 天或查看已过日期。文档和手动安排的日期已过仅表示需要核对；只有 Canvas 明确返回未提交时才显示未提交。
-- 校历展示个人安排标记和选中日期的清单；学校考试期不能代替个人考试时间。
-- 弹窗内直接显示错误，资料加载失败可重试；键盘导航、焦点、字号和窄窗口布局一并改进。隐藏窗口时继续暂停前端请求。
+## 两分钟试用
 
-## 隐私与数据
+需要 Node.js 20 或以上。Vue 已随仓库提供，默认启动直接使用本机回环地址。
 
-- Canvas 请求保持只读。Cookie 仅发送到 canvas.polyu.edu.hk；批准的 HTTPS 文件存储重定向不转发 Cookie、Authorization 或 Referer。
-- 后端仅监听 127.0.0.1。静态页面公开；课程、成绩、文档搜索和日志读取需原生客户端建立的随机会话。一次性启动凭据 30 秒失效，使用后立即清除，退出和重启撤销旧会话。修改请求同时检查 Origin、CSRF 和客户端会话，原生操作另有独立秘密。
-- Mac 新登录窗口使用非持久 WebKit，Canvas Cookie 保存到系统 Keychain。旧版持久 WebKit 副本在用户明确退出登录时清理。账号目录的 Cookie 文件仅留保护标记；旧明文在 Keychain 写入并独立读回复核成功后原子替换。失败保留原资料并显示错误，禁止无提示回退明文。ad-hoc 签名 helper 更新可能要求重新允许钥匙串访问；不同签名身份跨版本升级尚未实机验收。
-- Windows Cookie 保留当前用户 DPAPI 加密。WebView2 使用专用私密会话目录；退出后关闭所有窗口和写入进程，再清除资料。
-- HTTP 凭据、Keychain 与 DPAPI **不能完全隔离同一操作系统用户权限下的恶意程序**；管理员、调试权限、系统备份及磁盘取证也超出本次防护边界。文档、成绩及手动记录依赖账户目录权限，未宣称整目录加密。
-- 记住密码默认关闭；用户名和密码由原生窗口直接管理，密码不经过本地 HTTP API。macOS 使用独立、不参与 iCloud 同步的钥匙串记录；Windows 使用当前用户 DPAPI。写入后复核，失败不回退明文。账号区域仅显示保存状态和遮蔽用户名。
-- 「删除已保存密码并关闭」不删除当前学习资料或会话；删除失败会阻止自动填入并显示未完成。主窗口正常关闭及学校会话到期保留已保存密码。学校会话有效期由学校控制。
-- 没有新增遥测、日志上传或学习资料上传。
+```sh
+git clone --branch v3.0.0 https://github.com/Andre-HUANG/polyu-study-console.git
+cd polyu-study-console
+node server.mjs
+```
 
-Mac 数据：~/Library/Application Support/PolyU study控制台/account/。Windows 数据：%LOCALAPPDATA%\PolyU study控制台\account\。正常关闭保留资料。「退出登录并删除」先停止后台与解析进程，再删除账号、课程、成绩、手动记录、缓存、日志和登录会话；已记住的密码默认一并删除。用户可在每次退出确认中主动勾选「在本机保留已记住的账号密码」，仅保留独立 credentials/ 目录和系统保护记录，不保留学习资料或 Cookie。退出选择写入恢复标记，中断后继续执行该选择。Windows 卸载保留独立账号目录；要删除资料请先在应用中退出登录。迁移失败时不要手动删文件，先检查钥匙串授权或重新授权同一账号。
+打开 <http://127.0.0.1:4173>，先用演示数据体验「今日概览」，再点一条作业看详情。在下一次启动时使用 `DEEPSEEK_MOCK=1 node server.mjs`，还可以用模拟回答体验来源跳转和「加入待办」。macOS 用户也可双击 `启动 PolyU 控制台.command`。
 
-历史中确认的私人提交邮箱尚未清除；未来提交已采用 GitHub noreply。历史清理需额外授权，影响与恢复方案见 [审计报告](SECURITY_AUDIT.md)。
+要连接自己的学校，首次运行 `(umask 077 && cp -n .env.example .env.local)`。填写 `CANVAS_BASE_URL`，例如学校 Canvas 的实际 HTTPS 根地址，然后重启 Node 服务。在同一文件中可以修改应用名称 `APP_NAME` 和学校名称 `APP_INSTITUTION`。在「连接与设置 → AI 设置」选择 DeepSeek 或 ChatGPT 并填写 API Key，即可启用翻译和问答。ChatGPT 可选择模型和推理强度。模拟模式使用演示响应。[环境变量模板](.env.example)
 
-## 功能与验证
+### Apple Silicon Mac 桌面版
 
-当前账号可见课程、作业、Quiz、公告、已公布成绩及附件；PDF 表格、Word 正文、本机 OCR 与全文检索；来源、页码、原文、未公布日期和冲突状态均保留。评分方案不明确或匹配不可靠时保持空白。Canvas 当前成绩单独显示。
+发行包适用于运行 macOS 13 或更新版本的 Apple Silicon Mac。需要自行构建时，使用 arm64 Python 3 与 `uv`，运行 `python3 desktop/build.py` 生成 `dist/` 中的安装镜像。打开 DMG，将「PolyU 控制台」拖入「应用程序」。应用自带 Electron 和 Python，浏览器登录方式可使用本机 Chrome。
 
-[SECURITY_TESTS.md](SECURITY_TESTS.md) 区分合成回归、真实本机运行、未执行及环境阻塞。真实学校登录/MFA、个人课表准确性、不同 ad-hoc 签名 helper 更新均不由离线测试证明；独立现有会话只读验收范围与最终测试状态见 [2.2 验收说明](release/validation-2.2.0.md)。[Actions](https://github.com/Andre-HUANG/polyu-study-console/actions) 是远程 CI 实际结果的来源。
+桌面版将数据保存在 `~/Library/Application Support/PolyU 控制台/`。DeepSeek 和 ChatGPT 的 API Key 分别在设置页加密保存。部署专用选项仍可通过同一目录下的 `.env.local` 配置，详细字段见项目的 `.env.example`。安装镜像采用本地 ad-hoc 签名。
 
-## 开发与发布
+## 在工作台可以做什么
 
-Mac 需要 Apple Silicon、Python 3.12、Xcode Command Line Tools：
+| | |
+|---|---|
+| **全局问问助手**　从任意页面按 `⌘J` 或 `Ctrl+J`，例如问「这门课有哪些讲义，这周要交什么？」或「帮我定制今天几点到几点的学习日程」。可选全部工作台、当前页面优先、学习或生活范围。回答会引用已有记录并避开已有日程冲突，生成的时间段可自由勾选加入日历，待办可一键加入清单。 | **理大邮箱**　通过浏览器登录 Outlook。桌面版可同步最新 50、100、200 封或整个收件箱。邮箱顶部与首页共用今日简报，通过所选 AI 服务分析当天收到的邮件。可手动刷新，也可设置每天的刷新时间。 |
+| **中英文切换与沉浸式专注**　顶部「中 / EN」即时切换界面，内置 25/45 分钟顶栏番茄专注胶囊、科目学时统计、关键考试倒数看板、`.ics` 手机锁屏闹钟导出以及 `⌘K` 快捷动作中心。 | **工作台内课件精读、AI 自测与科目算分**　服务端 Python 直连解析并缓存 PDF、Word（`.docx`）、PPT（`.pptx`）与课程页面，支持一键生成考前自测闪卡（Quiz Me）与跨端随手笔记；内置各科真实出分同步、目标倒推与 PolyU 4.3 / 通用 4.0 学期 GPA 计算。 |
 
-~~~sh
-python3 MacApp/prepare_document_dependencies.py
-python3 MacApp/download_runtime.py
-python3 security/release.py --check
-python3 security/release.py --build mac
-~~~
+| 深色首页 | 问问工作台助手 |
+|---|---|
+| ![深色主题的今日概览](screenshots/polyflow-desktop-dark.png) | ![助手根据渠道给出来源并建议新增待办](screenshots/polyflow-copilot.png) |
+| **理大邮箱** | **手机端 PWA** |
+| ![邮箱与邮件摘要](screenshots/polyflow-inbox.png) | <img src="screenshots/polyflow-mobile.png" alt="手机首页与底部导航" width="240"> |
 
-Windows x64 使用 Python 3.12：
+[查看英文界面截图](screenshots/polyflow-inbox.png)
 
-~~~sh
-python WindowsApp/assemble_windows.py --download
-python security/release.py --build windows
-~~~
+## 选择数据来源
 
-Windows 输入、NSIS、运行时及依赖逐一校验锁定哈希，保留原许可证；Mac 文档依赖归档逐文件复核。Mac 上可组装 Windows 二进制，但只能报告静态结果，不能作为 Windows 原生验收。
+所有学校连接都只读。先选择可用的来源，再到「连接与设置」完成连接。学校要求重新验证时，在学校或微软的官方登录页面完成验证。
 
-启用提交钩子：
+| 来源 | 适合的情形 | 可以同步 |
+|---|---|---|
+| 本机浏览器会话 | 电脑装有 Chrome，可在学校登录页面完成验证 | Canvas 课程、作业、提交状态、模块资料；Outlook 网页收件箱、重点邮件与日历 |
+| Canvas API Token 或学校 OAuth | 学校允许个人令牌，或管理员已签发 API Developer Key | 课程、作业、提交状态与模块课件 |
+| Canvas Calendar Feed | Canvas 日历提供私人订阅地址 | 截止日期与课程活动；作业要求和文件仍需其他来源 |
+| Microsoft Graph | 学校允许委托授权 | 收件箱中旗标或高重要性的邮件 |
+| 私人服务器 Chrome | 准备常开的 Ubuntu 主机，在服务器的私人窗口登录学校 | Canvas 作业及可见模块课件、已筛选的 Outlook 重点邮件 |
+| Python 学校账号直连 | 在「连接与设置」或课件阅读弹窗填写统一认证账号（AES-256-GCM 本地加密保存） | 会话过期时由服务端 Python 自动完成 SAML / ADFS 重登并直连拉取解析 PDF、Word、PPT 课件 |
 
-~~~sh
-git config --local core.hooksPath security
-python3 security/privacy_scan.py --staged
-~~~
+本机浏览器桥接另需 Python 3 和 Chrome。运行以下命令，重启工作台后在「连接与设置」选择浏览器登录。
 
-统一流程：本地检查 → Commit → Push/PR → 安全与两平台 CI → 合并 main → 验证同一 main Commit 的产物 → Release。发布工作流只接受成功的可信 main 验证运行，检查四个安装文件、原生证据、SHA256、版本和 Commit；默认 Draft，显式选择发布后才正式发布。不覆盖已有 Tag/Release。最终提交还须取得 24 小时内的签名真实服务与性能收据，沿用现有更新公钥。发布后核对远程 Tag/Commit、下载 SHA256 与历史资产保留情况。详见 [SECURITY.md](SECURITY.md)。
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r bridge/requirements.txt
+```
 
-学校素材保持官方原始比例与颜色，来源见 [SOURCES.txt](学习控制台/assets/SOURCES.txt)。依赖说明见 [NOTICE.md](NOTICE.md)。源码尚未指定开放源代码许可证。
+在服务器设置学校授权时，Canvas 应用使用回调路径 `/api/integrations/canvas/oauth/callback`，Microsoft Entra 使用 Web 回调路径 `/api/integrations/outlook/graph/callback`，两者均接在自己的完整 HTTPS 来源之后。Graph 申请委托读取权限 `Mail.Read` 及续期权限 `offline_access`。如果使用私人日历订阅，只将 Calendar Feed 交给自己的工作台。[授权与连接细节](docs/ARCHITECTURE.md)
+
+## 在手机和电脑间共用
+
+私人服务器为一位使用者提供双语登录页。两端登录相同网址即可共用待办、完成标记、收藏、语言偏好和助手对话。网页打开或重新获得焦点时会刷新相关状态，重新打开助手会载入已保存的对话。在「连接与设置」输入当前密码即可修改工作台账号或密码。手机可以将 HTTPS 页面添加到主屏幕。
+
+**Docker Compose** 适合使用 Token、OAuth、订阅或接收本机推送。准备解析到自己的域名和 HTTPS 证书，以下示例使用 `planner.example.com`。
+
+1. 首次在仓库根目录执行 `(umask 077 && cp -n .env.example .env)`。
+2. 编辑 `.env`，将 `POLYFLOW_PUBLIC_ORIGIN` 设为 `https://planner.example.com`，填写至少 16 个字符的初始 `POLYFLOW_OWNER_PASSWORD`。默认账号为 `polyflow`。将示例域名替换为自己的地址，按需填写学校域名和集成凭据。
+3. 启动服务并检查本机健康状态。
+
+   ```sh
+   docker compose up -d --build
+   docker compose ps
+   curl -fsS http://127.0.0.1:4173/healthz
+   ```
+
+4. 把 HTTPS 站点反向代理到 `127.0.0.1:4173`。使用 Nginx 时，复制仓库的站点示例，替换域名和已有证书路径，运行 `nginx -t` 后重载。浏览器打开自己的 HTTPS 地址并登录。持久化数据在 Compose 命名卷 `polyflow-data` 的 `/app/.data`。备份整个卷并妥善保管配置。[Nginx 站点示例](deploy/systemd/polyflow.nginx.example)
+
+**Ubuntu 与 systemd** 提供独立服务账号、版本目录、Nginx 配置，以及可选的服务器 Chrome / noVNC 私人桌面。远程浏览器与工作台使用不同的系统账号，首次登录由使用者在私人桌面上完成。[Ubuntu 安装、浏览器配置与更新指南](deploy/systemd/README.md)
+
+如果主要在 Mac 同步，可在两台机器配置相同的独立 `POLYFLOW_SYNC_KEY`，仅在 Mac 设置 `POLYFLOW_REMOTE_URL` 为工作台 HTTPS 来源。私服收到经过校验的课程或重点邮件快照后，两端即可查看。可按自己的使用方式单独启用一种来源。[数据与凭据的保存方式](SECURITY.md)
+
+## 开发与许可
+
+从仓库根目录运行以下检查。测试使用临时数据和模拟服务，打包工具会在临时目录解包并实际启动私人服务器，核对健康检查、未登录访问和 Vue 静态资源。
+
+```sh
+npm run check && npm test
+python3 deploy/systemd/package_browser.py
+```
+
+项目代码使用 MIT 许可证。第三方组件保留自己的版权说明。[许可证](LICENSE) · [贡献指南](CONTRIBUTING.md) · [架构](docs/ARCHITECTURE.md) · [安全政策](SECURITY.md)
+
+## 上游与许可
+
+3.0 基于 clpBlog 的 [PolyFlow 源码](https://github.com/clpBlog/polyflow/tree/f4dfe9336fc37619ef57e384d0c392ce50694ff2)。Mac 打包流程参考 [PolyFlow Apps](https://github.com/clpBlog/PolyFlow-Apps)。原有版权与第三方许可见 [LICENSE](LICENSE) 和依赖目录。

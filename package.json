@@ -1,0 +1,16 @@
+{
+  "name": "polyflow",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Chinese-first Canvas and Outlook learning workspace with a configurable AI provider.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "check": "node --check server.mjs && node --check deploy/private-browser/browser-session.mjs && node --check web/sw.js && find server web/src -type f \\( -name '*.mjs' -o -name '*.js' \\) -print0 | xargs -0 -n 1 node --check",
+    "test": "node --test tests/test_*.mjs && python3 -m unittest discover -s tests -p 'test_*.py'"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

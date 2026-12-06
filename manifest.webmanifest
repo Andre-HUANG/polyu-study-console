@@ -1,0 +1,30 @@
+{
+  "name": "PolyU 控制台",
+  "short_name": "PolyU 控制台",
+  "description": "聚合 Canvas 作业、课程资料与 Outlook 邮件的中文学习工作台。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ed",
+  "theme_color": "#701c2d",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/polyu-favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

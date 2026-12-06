@@ -1,13 +1,30 @@
-# 安全与发布规则
+# Security policy
 
-适用版本为 1.8.1 源码修复；正式安装包状态见 [Releases](https://github.com/Andre-HUANG/polyu-study-console/releases)。详见 [审计](SECURITY_AUDIT.md)、[修复](SECURITY_FIXES.md)、[验证](SECURITY_TESTS.md)。
+PolyFlow v1.0.x is a personal workspace. A private deployment gives one owner access from several devices. Everyone using the same owner account can read its courses, mail, tasks and conversations. The public repository contains software and demonstration data.
 
-发现漏洞/凭据时使用仓库可用的私密安全报告渠道，不在公开 Issue/日志/截图/PR 放 Cookie、Token、账号、真实课程/成绩或证件。真实泄露先撤销凭据；报告保留类型、脱敏位置及指纹。
+## Reporting a vulnerability
 
-核对 remote 与工作区，提交采用 noreply。git config --local core.hooksPath security 启用钩子。统一入口 python3 security/release.py --check；暂存区另执行 python3 security/privacy_scan.py --staged。证据/调试资料不进入 Git，许可证原样保留。
+Use GitHub’s private reporting form when it is available. If the repository does not offer the form, ask the maintainer for a private contact channel in a public issue. Include an affected version and the conditions under which the issue occurs. Use synthetic records, blank configuration and redacted logs in reports. [GitHub security page](https://github.com/clpBlog/polyflow/security)
 
-CI 默认 contents read，不使用 pull_request_target，不给外部 PR 发布秘密。Action 固定 Commit，运行时/文档/Windows 依赖/NSIS/Gitleaks 检查来源与哈希。输入验证失败不可执行/发布。
+## What is stored and shared
 
-发布只接受可信 main 同一 Commit 的成功跨平台 CI，验证完整清单、白名单、源码字节、架构、真实运行、安装卸载和 SHA256。发布步骤单独 contents write；失败停止，不强推、不改历史、不覆盖版本。默认 Draft，原生验收不足则先推进已测试源码文档。
+| Data | Handling |
+|---|---|
+| University sign-in | Credentials and MFA are entered at the provider. Browser profiles contain live session cookies and require the same protection as credentials. |
+| Workspace sign-in | The private server bootstraps from owner credentials in its environment. Changes require the current password, store a salted scrypt hash and revoke previous sessions. Session cookies are Secure, HttpOnly and scoped to the site. |
+| Connected services | Saved Canvas and Microsoft OAuth credentials and private calendar subscriptions are encrypted. A configured `APP_ENCRYPTION_KEY` is a base64-encoded 32-byte key. Otherwise Node generates a key under `.data/`. Back up the configuration and data together in protected storage. |
+| School records | Course snapshots, priority mail previews, reader bodies, translations, tasks and chat history are personal data. JSON stores and reader exports can contain readable text. Apply filesystem permissions and access-controlled, encrypted backups. |
+| Model requests | With DeepSeek configured, the server sends batch labels for translation. Opening mail with automatic processing enabled or explicitly requesting a summary, translation or answer can send content to the configured model service. A workspace question includes ranked excerpts from the selected scope and recent conversation. API keys remain on the server. |
+| Device uploads | If enabled, a dedicated sync key authorizes a device to upload validated Canvas and priority-mail snapshots. A publisher sends the configured fields to the owner's HTTPS workspace. Whoever holds this key can replace those snapshots. |
 
-Mac ad-hoc/未公证，Windows 未签名；真实 SSO 和签名变化升级仍需单独验收。本地认证/Keychain/DPAPI 不承诺同用户恶意代码或管理员完全隔离。历史私人邮箱须额外授权重写，本任务未清理公共副本。
+## Hosting
+
+- Run local desktop mode on loopback. Its local APIs check the request host and protect browser mutations against cross-origin access. The local Python and macOS bridges use the desktop owner's privileges.
+- Enable `POLYFLOW_PRIVATE_SERVER=1` on a single-owner server, configure the exact HTTPS origin and expose the reverse proxy. Keep Node bound or published to loopback. Keep OAuth callback query strings, request bodies, credentials and school data out of proxy and application logs.
+- For a server-side Chrome installation, use the dedicated service account, persistent profile and local sockets in the systemd guide. Anyone with access to the private desktop may interact with the signed-in account. The browser's environment needs only its own settings. [Ubuntu deployment](deploy/systemd/README.md)
+- Local workspace changes affect the planner. School connectors have read-only responsibilities. Opening an email in the provider's interface can invoke the provider's normal read behavior. Use separate mock records for testing.
+- Conversations treat email, files and course text as untrusted evidence. The server validates source IDs and links against the selected records. Suggested tasks require an explicit user action.
+
+## Removal and recovery
+
+Disconnect providers in Settings and revoke access at the provider when appropriate. The mail reader and global assistant each have their own clear-history controls. Include browser storage, exported JSON and prior backups in a removal plan. Device sync keys, owner credentials and AI provider keys can be rotated independently. After suspected browser-profile exposure, revoke the corresponding provider sessions and reconnect. Protect `.env*`, `.data/`, system configuration, service profiles and their backups outside the release archive.

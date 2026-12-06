@@ -1,4 +1,0 @@
-#!/bin/sh
-set -eu
-"${POLYU_PYTHON:-python3}" -B security/privacy_scan.py --staged
-"${POLYU_PYTHON:-python3}" -B security/privacy_scan.py --history

@@ -1,0 +1,17 @@
+services:
+  polyflow:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4173:4173"
+    env_file:
+      - .env
+    environment:
+      POLYFLOW_PRIVATE_SERVER: "1"
+      POLYFLOW_PUBLIC_ORIGIN: "${POLYFLOW_PUBLIC_ORIGIN:?Set the public HTTPS origin in .env}"
+      POLYFLOW_OWNER_PASSWORD: "${POLYFLOW_OWNER_PASSWORD:?Set the initial owner password in .env}"
+    volumes:
+      - polyflow-data:/app/.data
+
+volumes:
+  polyflow-data:

@@ -1,0 +1,3 @@
+The Hong Kong Polytechnic University official homepage favicon
+https://www.polyu.edu.hk/-/media/department/home/setting/favicon.ico
+The ICO is copied from the Canvas workspace's official assets. The PWA PNGs retain the original colors and proportions.

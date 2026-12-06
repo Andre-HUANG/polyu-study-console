@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/login/polyu-favicon.ico" sizes="64x64">
+<title>登录 · PolyU 控制台</title>
+<style nonce="__NONCE__">
+:root {
+  color-scheme: light dark;
+  --bg: #f6f4f3;
+  --surface: #ffffff;
+  --field: #faf7f8;
+  --ink: #252026;
+  --secondary: #605460;
+  --line: #ccbfc7;
+  --accent: #942440;
+  --action-ink: #ffffff;
+  --danger: #9b2539;
+  --shadow: #26161f22;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --surface: #222429;
+    --field: #292c32;
+    --ink: #f1f2f5;
+    --secondary: #b5bdcb;
+    --line: #3b404a;
+    --accent: #b4c3f8;
+    --action-ink: #172138;
+    --danger: #ffb1b9;
+    --shadow: 0 2px 10px #080a102b;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); }
+body {
+  margin: 0; display: grid; place-items: center; min-height: 100vh; min-height: 100svh;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shell {
+  width: min(100%, 62rem); display: grid; grid-template-columns: 1fr 1fr; min-width: 0;
+  border: 1px solid var(--line); border-radius: 23px; overflow: hidden;
+  background: var(--surface); box-shadow: 0 16px 50px -14px var(--shadow);
+}
+.cover {
+  display: flex; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2.7rem); min-height: 14rem;
+  background: linear-gradient(150deg, #5d1428 2%, #5d142890 28%, transparent 64%), #64182d url("/login/campus.webp") 58% center / cover;
+  color: #fff7fa;
+}
+.brand { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.22rem; line-height: 1.25; font-weight: 700; }
+.brand img { flex: none; background: white; border-radius: 8px; }
+.entry { min-width: 0; display: flex; flex-direction: column; padding: 1rem clamp(1.25rem, 4vw, 3rem) clamp(1.3rem, 4vw, 3rem); }
+.top { display: flex; justify-content: end; margin-block-end: .8rem; }
+.switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: var(--field); }
+.switch button {
+  min-width: 40px; min-height: 32px; padding: .2rem .45rem; border: 0; border-radius: 7px;
+  color: var(--secondary); background: transparent; font-size: .8125rem; font-weight: 650;
+}
+.switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px var(--shadow); }
+h1 { margin: 0; font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.15; letter-spacing: -.035em; }
+.description { margin: .65rem 0 1.4rem; color: var(--secondary); line-height: 1.55; }
+.field { display: grid; gap: .38rem; margin: 1rem 0; font-size: .9rem; font-weight: 600; }
+.control { position: relative; min-width: 0; }
+.control input {
+  width: 100%; min-height: 48px; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 11px;
+  color: var(--ink); background: var(--field); font-size: 1rem;
+}
+.control input::placeholder { color: var(--secondary); opacity: 1; font-weight: 400; }
+#password { padding-inline-end: 3.4rem; }
+.eye {
+  position: absolute; inset: 2px 2px 2px auto; min-width: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 9px; background: transparent; color: var(--secondary);
+}
+.eye:hover { background: var(--surface); }
+.remember { display: flex; align-items: center; min-height: 44px; gap: .6rem; color: var(--secondary); font-size: .9rem; cursor: pointer; width: fit-content; }
+.remember input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.submit {
+  width: 100%; min-height: 48px; padding: .55rem .85rem; margin-top: .75rem; border: 1px solid transparent;
+  border-radius: 11px; background: var(--accent); color: var(--action-ink); font-weight: 700;
+}
+.submit:hover:not(:disabled) { filter: brightness(.94); }
+.submit:disabled { opacity: .65; cursor: wait; }
+#error { margin: .35rem 0; color: var(--danger); font-size: .875rem; }
+#error:empty { display: none; }
+@media (max-width: 620px) {
+  .shell { grid-template-columns: minmax(0, 1fr); max-width: 27rem; border-radius: 17px; }
+  .cover { min-height: 8rem; background-position: center 53%; }
+  .switch button { min-width: 44px; min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="cover" aria-label="PolyU 控制台">
+  <div class="brand"><img src="/login/polyu-favicon.ico" alt="" width="35" height="35">PolyU 控制台</div>
+</section>
+<section class="entry" aria-labelledby="heading">
+<div class="top"><div class="switch" aria-label="Language"><button type="button" lang="zh-CN" id="zh">中</button><button type="button" lang="en" id="en">EN</button></div></div>
+<div class="inner">
+<h1 id="heading" data-copy="heading">登录</h1><p class="description" data-copy="description">使用你的工作台账号和密码继续。</p>
+<form id="login" method="post" action="/api/auth/login">
+<label class="field" for="username"><span data-copy="username">工作台账号</span><span class="control"><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></span></label>
+<div class="field"><label for="password" data-copy="password">密码</label><div class="control"><input id="password" name="password" type="password" autocomplete="current-password" required><button id="eye" class="eye" type="button" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div></div>
+<label class="remember"><input id="remember" type="checkbox" checked><span data-copy="remember">在这台设备上保持登录</span></label>
+<p id="error" role="alert"></p>
+<button type="submit" id="submit" class="submit"><span id="buttonText">登录</span></button>
+</form></div></section>
+</main>
+<script nonce="__NONCE__">
+const words = {
+  zh:{ heading:"登录", description:"使用你的工作台账号和密码继续。", username:"工作台账号", password:"密码", remember:"在这台设备上保持登录", userHint:"输入账号名", passHint:"输入密码", show:"显示密码", hide:"隐藏密码", submit:"登录", busy:"正在登录…", invalid:"账号或密码有误。", limited:"尝试次数过多，请稍后再试。", failed:"暂时无法登录，请重试。" },
+  en:{ heading:"Sign in", description:"Continue with your workspace username and password.", username:"Username", password:"Password", remember:"Keep me signed in on this device", userHint:"Enter your username", passHint:"Enter your password", show:"Show password", hide:"Hide password", submit:"Sign in", busy:"Signing in…", invalid:"Incorrect username or password.", limited:"Too many attempts. Please try again shortly.", failed:"Unable to sign in. Please try again." }
+};
+const byId = id => document.getElementById(id);
+let lang = "zh", changedLanguage = false, busy = false, errorKey = "";
+try { lang = JSON.parse(localStorage.getItem("polyflow-preferences") || "{}").language === "en" ? "en" : "zh"; } catch {}
+function paint(){
+  const d = words[lang];
+  document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+  document.title = d.submit + " · PolyU 控制台";
+  document.querySelectorAll("[data-copy]").forEach(el => { el.textContent = d[el.dataset.copy]; });
+  for (const key of ["zh","en"]) byId(key).setAttribute("aria-pressed", String(lang===key));
+  byId("username").placeholder = d.userHint;
+  byId("password").placeholder = d.passHint;
+  byId("eye").setAttribute("aria-label", byId("password").type === "password" ? d.show : d.hide);
+  byId("eye").setAttribute("aria-pressed", String(byId("password").type !== "password"));
+  byId("buttonText").textContent = busy ? d.busy : d.submit;
+  byId("submit").disabled = busy;
+  byId("error").textContent = d[errorKey] || "";
+}
+for(const key of ["zh","en"]) byId(key).onclick = () => { lang=key; changedLanguage = true; try { const prefs = JSON.parse(localStorage.getItem("polyflow-preferences") || "{}"); localStorage.setItem("polyflow-preferences", JSON.stringify({...prefs,language:key})); } catch {} paint(); };
+byId("eye").onclick = () => { const el=byId("password"); el.type = el.type === "password" ? "text" : "password"; paint(); };
+byId("login").onsubmit = async e => {
+  e.preventDefault();
+  if(busy)return;
+  busy=true; errorKey=""; paint();
+  try {
+    const response = await fetch("/api/auth/login",{method:"POST", headers:{"Content-Type":"application/json"}, credentials:"same-origin", body:JSON.stringify({ username:byId("username").value, password:byId("password").value, remember:byId("remember").checked })});
+    if(response.ok){
+      await response.json();
+      byId("password").value="";
+      if(changedLanguage){
+        try {
+          const preference = await fetch("/api/workspace-state", {method:"PATCH", headers:{"Content-Type":"application/json"}, credentials:"same-origin", body:JSON.stringify({preferences:{language:lang}}),signal:AbortSignal.timeout(2500)});
+          await preference.arrayBuffer();
+        } catch {}
+      }
+      if(location.pathname==="/") location.reload(); else location.replace("/" + location.hash);
+      return;
+    }
+    errorKey = response.status===401 ? "invalid" : response.status===429 ? "limited" : "failed";
+  } catch {errorKey="failed";}
+  busy=false; paint();
+};
+paint();
+</script>
+</body></html>

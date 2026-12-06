@@ -1,0 +1,39 @@
+[Unit]
+Description=PolyFlow owner's private Chrome session
+After=network-online.target systemd-tmpfiles-setup.service
+
+[Service]
+User=polyflow-browser
+Group=polyflow-browser-control
+StateDirectory=polyflow-browser
+StateDirectoryMode=0700
+RuntimeDirectory=polyflow-browser
+RuntimeDirectoryMode=0750
+Environment=HOME=/var/lib/polyflow-browser
+Environment=LANG=C.UTF-8
+Environment=CANVAS_BASE_URL=https://canvas.example.edu
+EnvironmentFile=-/etc/polyflow/browser.env
+Environment=CHROME_PATH=/usr/bin/google-chrome-stable
+ExecStartPre=/usr/bin/rm -f /run/polyflow-browser-web/desktop.sock
+ExecStart=/usr/bin/dbus-run-session -- /bin/sh /opt/polyflow/current/deploy/private-browser/start-session.sh
+ExecStop=/bin/sh /opt/polyflow/current/deploy/private-browser/stop-session.sh
+WorkingDirectory=/var/lib/polyflow-browser
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=18
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/polyflow-browser-web
+InaccessiblePaths=-/var/lib/polyflow -/etc/polyflow
+UMask=0077
+MemoryHigh=1100M
+MemoryMax=1450M
+TasksMax=420
+# Keep pages in the remote browser off loopback services and cloud metadata.
+IPAddressDeny=localhost link-local 10.0.0.0/8 100.64.0.0/10 172.16.0.0/12 192.168.0.0/16 fc00::/7
+IPAddressAllow=127.0.0.53/32 127.0.0.54/32
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

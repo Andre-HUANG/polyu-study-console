@@ -1,0 +1,17 @@
+.owner-account{padding:20px 23px;margin:0 0 16px;border:1px solid var(--line-strong);border-radius:17px;background:var(--surface);color:var(--ink)}
+.owner-account-head{display:flex;align-items:center;gap:13px}
+.owner-account-icon{height:42px;width:42px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--red);background:var(--red-soft)}
+.owner-account-title{min-width:0}
+.owner-account-title h2{font-size:17px;line-height:1.4;margin:0}
+.owner-account-title p{font-size:13px;color:var(--ink-3);margin:3px 0 0;overflow-wrap:anywhere}
+.owner-account-title strong{color:var(--ink-2);font-weight:600;margin-inline-start:.35em}
+.owner-account-actions{display:flex;flex-wrap:wrap;gap:7px;margin-inline-start:auto}
+.owner-account form{border-top:1px solid var(--line);padding-top:17px;margin-top:17px}
+.owner-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-bottom:16px}
+.owner-account-grid .field{display:grid;gap:6px;min-width:0;margin:0;font-size:13px;font-weight:600}
+.owner-account-grid input{min-width:0;width:100%;height:39px;padding:0 11px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-weight:400}
+.owner-account-grid input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.owner-account-notice{margin:13px 0 0;font-size:13px;color:var(--warn)}
+.owner-account-notice.success{color:var(--ok)}
+@media(max-width:770px){.owner-account-head{flex-wrap:wrap}.owner-account-actions{width:100%;margin-inline-start:0}}
+@media(max-width:520px){.owner-account{padding:15px}.owner-account-grid{grid-template-columns:minmax(0,1fr)}}
