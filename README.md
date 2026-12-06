@@ -4,7 +4,7 @@
 
 **PolyU 控制台 3.0** 把 Canvas 作业和课件、Outlook 重点邮件、个人日程和待办集中到桌面工作台。新增 AI 自测、带来源的全局助手、番茄专注、GPA 估算与 3D 理大校园。
 
-[![PolyU 控制台 3.0 电脑版宣传片，30 秒横版](https://raw.githubusercontent.com/Andre-HUANG/polyu-study-console/v3.0.0/docs/polyu-console-3.0-promo.jpg)](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-promo-1080p.mp4)
+https://github.com/user-attachments/assets/f0dbf0f0-0c52-4660-bf9f-c36613cdd674
 
 [3.0 发布说明](https://github.com/Andre-HUANG/polyu-study-console/releases/tag/v3.0.0) · [下载 Apple Silicon Mac 版](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-macOS-arm64.dmg) · [30 秒宣传片 MP4](https://github.com/Andre-HUANG/polyu-study-console/releases/download/v3.0.0/PolyU-Console-3.0.0-promo-1080p.mp4) · [3.0 源码与使用说明](https://github.com/Andre-HUANG/polyu-study-console/tree/v3.0.0)
 
